@@ -1,0 +1,5 @@
+out/
+states/
+tla2tools.jar
+*_TTrace_*
+*.old
