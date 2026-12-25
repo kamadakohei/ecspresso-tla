@@ -55,7 +55,7 @@ Constants select the combination:
 AWS behaviour is nondeterministic: the service deployment is created asynchronously and arbitrarily late, and it may succeed, be rolled back by the circuit breaker, or stop.
 
 Not covered: the wait inside `ecspresso rollback`, `continue`, `wait`, Express mode.
-`ecspresso rollback` also calls `confirmPrimaryTD`, but there the target differs from the current revision, so the name check still sees a rollback of the rollback.
+`ecspresso rollback` also calls `confirmPrimaryTD`. With `--with-previous-task-definition` the target differs from the current revision, so the name check should still see a rollback of the rollback. In the other rollback path the target can be the same task definition, so the same hole may exist. Neither case is modelled or tested.
 
 ### Invariants (from README "Waiting for the deployment")
 
